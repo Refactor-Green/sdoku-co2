@@ -1,0 +1,14 @@
+= Anhang B: Verwendete Quellen und Referenzen
+
+* W3C Web Sustainability Guidelines (WSG), Draft vom 21. Mai 2026: https://w3c.github.io/sustainableweb-wsg/
+* Sustainable Web Design Association: Estimating Digital Emissions: https://sustainablewebdesign.org/estimating-digital-emissions/
+* ISO/IEC/IEEE 26514:2022, _System and software engineering — Design and development of information for users_
+* Richtlinie (EU) 2024/825 des Europäischen Parlaments und des Rates vom 28. Februar 2024 (Empowering Consumers Directive, EmpCo)
+* Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten (Datenschutz-Grundverordnung — DSGVO). Konsolidierte Fassung mit Änderungen bis 02.06.2026. Abgerufen von: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=celex%3A32016R0679 (Aktualisierungsstand: 02.06.2026)
+* DIN EN ISO 14021: Umweltkennzeichnungen und -deklarationen – Selbstdeklarierte Umweltangaben (Ausgabe: <bitte ergänzen>)
+
+[AUFGEPASST]
+Am 21.05.2025 reichte die Europäische Kommission einen Änderungsantrag zur Verordnung (EU) 2016/679 ein. Dieser Antrag ist Teil der am 19.11.2025 veröffentlichten Digital-Omnibus-Verordnung. Sofern die Änderungen in Kraft treten, ist die Datenerhebung im Rahmen dieser Softwaredokumentation erneut zu prüfen.
+
+// Hinweis: [AUFGEPASST] ist ein Platzhalter für ein Admonition-Mapping;
+// in der Praxis: [WARNING] oder [TIP] wählen.

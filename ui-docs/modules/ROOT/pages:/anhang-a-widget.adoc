@@ -1,0 +1,90 @@
+[#appendix-widget]
+= Anhang A: Vollständige Implementierung (Komponente 3)
+
+Zusammenführung der Komponenten zu einem funktionsfähigen Widget
+
+[source,js]
+----
+import { co2 } from "@tgwf/co2";
+
+class CarbonCalculatorWidget {
+  constructor(config) {
+    this.calculator = new co2();
+    this.domain = config.domain;
+    this.container = document.getElementById(config.containerId);
+    this.methodologyLink =
+      "https://sustainablewebdesign.org/calculating-digital-emissions/";
+  }
+
+  async init() {
+    // 1. Byte-Messung
+    const bytes = this.getPageBytes();
+
+    // 2. Green-Hosting-Prüfung
+    const isGreen = await this.checkGreenHosting(this.domain);
+
+    // 3. Berechnung via co2.js (Trace-Variante für Substantiierung)
+    const result = this.calculator.perVisitTrace(bytes, isGreen, {
+      gridIntensity: {
+        dataCenter: { country: "DEU" }
+      }
+    });
+
+    // 4. Darstellung
+    this.render(result, bytes, isGreen);
+  }
+
+  getPageBytes() {
+    const entry = performance.getEntriesByType("navigation")[0];
+    return entry ? entry.transferSize : 0;
+  }
+
+  async checkGreenHosting(domain) {
+    const cached = localStorage.getItem(`green_${domain}`);
+    if (cached !== null) return cached === "true";
+
+    try {
+      const res = await fetch(
+        `https://api.thegreenwebfoundation.org/greencheck/${domain}`
+      );
+      const data = await res.json();
+      localStorage.setItem(`green_${domain}`, data.green.toString());
+      return data.green;
+    } catch {
+      return false;
+    }
+  }
+
+  render(result, bytes, isGreen) {
+    if (!result || !result.co2) {
+      this.container.innerHTML = "<p>Messung nicht verfügbar.</p>";
+      return;
+    }
+
+    const co2Value = result.co2.toFixed(4);
+    const kBValue = (bytes / 1024).toFixed(0);
+
+    this.container.innerHTML = `
+      <div class="carbon-widget">
+        <h3>CO2-Fußabdruck dieser Seite</h3>
+        <div class="value">${co2Value} g</div>
+        <p class="detail">bei ${kBValue} kB übertragener Datenmenge</p>
+        ${isGreen ? '<span class="badge green">Green Hosting</span>' : ""}
+        <p class="methodology">
+          Berechnet nach
+          <a href="${this.methodologyLink}" target="_blank" rel="noopener">
+            Sustainable Web Design Model v4.0
+          </a>
+        </p>
+      </div>`;
+  }
+}
+
+// Initialisierung
+const widget = new CarbonCalculatorWidget({
+  domain: "yesdevs.de",
+  containerId: "carbon-container"
+});
+widget.init();
+
+----

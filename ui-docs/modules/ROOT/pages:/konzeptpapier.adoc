@@ -1,0 +1,145 @@
+= 2 Konzeptpapier und Projektdefinition
+
+[#_definition_des_informationsprodukts]
+== 2.1 Definition des Informationsprodukts
+
+Das vorliegende Konzeptpapier nimmt Bezug auf die Implementierung des Mess-Tools und ist Bestandteil einer übergreifenden Software-Dokumentation für ein Informationsprodukt (Webseite). Es definiert den Rahmen, die Ziele und die normativen Vorgaben für die Dokumentation. Das Informationsprodukt erfüllt folgende Zwecke:
+
+* *Produktdefinition:* Festlegung der funktionalen und nicht-funktionalen Anforderungen an die nachhaltige Webseite.
+* *Entwicklungsleitfaden:* Bereitstellung technischer Spezifikationen für Entwickler zur Implementierung des Carbon Calculators und weiterer Eco-Codes.
+* *Compliance-Nachweis:* Sicherstellung der Einhaltung relevanter Normen (ISO, EmpCo, DSGVO) während des Entwicklungsprozesses.
+
+[#_zielgruppenanalyse]
+== 2.2 Zielgruppenanalyse
+
+Gemäß ISO/IEC/IEEE 26514 ist die primäre Zielgruppe Entwickler; die sekundäre Zielgruppe sind Projektmanager und UX-Designer. <<tab-zielgruppen>> fasst Rollen, Informationsbedarf und erwartetes Vorwissen zusammen.
+
+Für sämtliche Inhalte gilt: Sachlicher, informativer und präziser Sprachstil mit Fachjargon, da überwiegend fachkundige Leser adressiert werden.
+
+[#tab-zielgruppen]
+.Zielgruppenanalyse
+[cols="^,<,<,<"]
+|===
+|Stufe |Rolle |Informationsbedarf |Erwartetes Vorwissen
+
+|Primär
+|Software-Entwickler (Frontend, Backend)
+|Technische Spezifikationen, API-Schnittstellen, Code-Snippets: Carbon Calculator, Code-Optimierung (Minification, Bildkomprimierung), CI/CD-Integration
+|JavaScript, HTML5, CSS3, API-Integration, Verständnis von HTTP-Protokollen
+
+|Sekundär
+|Projektmanager / UX-Designer
+|Interpretation der Metriken und Emissionsdaten, UX-Richtlinien im Kontext Carbon-Dashboard
+|Grundlagen Webdesign, KPIs
+|===
+
+[#_normative_und_rechtliche_grundlagen]
+== 2.3 Normative und rechtliche Grundlagen
+
+Die Software-Dokumentation sowie die Umsetzung des Projekts orientieren sich strikt an folgenden Normen, Gesetzen und Richtlinien. Dies stellt die fachliche Korrektheit und Rechtssicherheit sicher.
+
+=== 2.3.1 ISO/IEC/IEEE 26514:2022 – Design and development of information for users
+
+Die ISO/IEC/IEEE 26514:2022 (System and software engineering — Design and development of information for users) ist die zentrale Norm für die Erstellung dieser Dokumentation. Sie regelt den Lebenszyklus von Benutzerinformationen.
+
+* *Anwendungsbereich:* Planung, Design, Entwicklung, Prüfung und Freigabe der Dokumentationen.
+
+Relevante Aspekte für dieses Projekt:
+
+* *Nutzerorientierung:* Der Fokus liegt klar auf dem Entwicklerbedürfnis nach implementierbaren Anweisungen.
+* *Konsistenz:* Einheitliche Terminologie und Formatierung im gesamten Dokument.
+* *Zugänglichkeit:* Dokumentation muss strukturell klar gegliedert und auffindbar sein.
+* *Pflegeleichtbarkeit:* Dokumente müssen leicht aktualisierbar sein (wichtig bei sich ändernden APIs oder Emissionsfaktoren).
+* *Referenzierung:* Klare Kennzeichnung von externen Tools (wie dem Carbon Calculator).
+
+[NOTE]
+Die Struktur dieses Konzeptpapiers folgt explizit den Gliederungsempfehlungen der ISO/IEC/IEEE 26514.
+
+=== 2.3.2 EmpCo (Empowering Consumers Directive)
+
+Da das Thema Emissionsreduzierung stark reguliert ist, sind zur Vermeidung irreführender Umweltangaben Aspekte aus EmpCo zwingend zu beachten:
+
+* *Belegbarkeit jeder Behauptung:* Jede Aussage über „CO₂-Sparpotenzial“ oder „grüne Energie“ in der Dokumentation muss durch konkrete Daten (Messwerte des Calculators) belegt sein. Spekulative Aussagen sind zu unterlassen.
+* *Transparenz:* Die Methodik der Berechnung (z. B. welche Faktor-Datenbank verwendet wird, ob nur der direkte oder der gesamte Scope berechnet wird) muss im Dokument offengelegt werden.
+* *Vergleichbarkeit:* Emissionswerte sollten mit klaren Bezügen (z. B. „pro Seitenaufruf“ oder „bei Standard-Bildschirmauflösung“) angegeben werden, um Missverständnisse zu vermeiden.
+
+=== 2.3.3 Datenschutz-Grundverordnung (DSGVO)
+
+Die Implementierung des Website Carbon Calculators berührt datenschutzrechtliche Fragen:
+
+* *IP-Adressen:* Falls der Calculator IP-Adressen für die Standortbestimmung des Rechenzentrums übermittelt, muss dies dokumentiert und ggf. anonymisiert werden.
+* *Tracking:* Es muss klar unterschieden werden zwischen notwendigen Analyse-Daten für die eigene Optimierung und Tracking für Marketingzwecke. Die Dokumentation muss diesen Unterschied hervorheben.
+* *Privacy by Design:* Die Dokumentation sollte empfehlen, datensparsame Lösungen zu bevorzugen (z. B. lokal berechnete Werte statt Remote-Aufrufe, wenn möglich).
+
+=== 2.3.4 Verordnung (EU) 2024/1781 – Ökodesign für nachhaltige Produkte (ESPR)
+
+Die Verordnung (EU) 2024/1781 (ESPR) regelt primär ökologische Anforderungen an Hardware-Produkte (Server, Datenspeicher, ICT-Geräte). Die Webapplikation selbst unterliegt keinen direkten Ökodesign-Pflichten; stattdessen gelten die WSG- und EmpCo-Richtlinien.
+
+Für das Projekt ergibt sich daraus:
+
+* *Server-/Rechenzentrum-Ausrüstung:* direkt betroffen (Energieverbrauch pro Recheneinheit, Standby-Leistung, Modularität, Reparierbarkeit, Recyclingfähigkeit).
+* *Hosting-Provider:* müssen konforme Hardware betreiben und deren Konformität dokumentieren; bei der Provider-Auswahl sind z. B. Blauer-Engel-zertifizierte Anbieter (RAL-UZ 161) zu bevorzugen.
+
+[#_strategie_und_vorgehensweise]
+== 2.4 Strategie und Vorgehensweise
+
+=== 2.4.1 Strategische Ausrichtung
+
+Die Dokumentation verfolgt einen „First-Measurement“-Ansatz. Bevor Optimierungen vorgenommen werden, muss der Ist-Zustand messbar sein. Daher steht die Implementierung des Mess-Tools am Anfang des dokumentierten Prozesses.
+
+. *Status quo erfassen:* Implementierung des Website Carbon Calculator zur Bestimmung der Baseline.
+. *Analyse und Reduktion:* Identifikation von Ineffizienzen (große Bilder, unnötige Scripts) basierend auf den Messwerten.
+. *Umsetzung:* Technisches Redesign entsprechend der identifizierten Schwachstellen.
+. *Validierung:* Erneute Messung und Dokumentation der Reduktion.
+
+=== 2.4.2 Werkzeugauswahl (Software)
+
+* *Authoringwerkzeug:* Adobe FrameMaker oder ein Markdown-/DITA-XML-basierter Workflow – je nach Agentur-Standard (Annahme: Markdown/HTML-basierte Dokumentation für agile Umgebungen).
+* *Diagrammsoftware:* Draw.io oder PlantUML für technische Flussdiagramme der CI/CD-Pipeline.
+* *Screenshot-Tool:* Snipping-Tools mit Markierungsfunktionen (Pfeile, Rahmen) zur Visualisierung der UI-Elemente.
+
+=== 2.4.3 Dokumentationsstruktur
+
+. Konzeptpapier (dieses Kapitel)
+. Anwendungsbeispiel: Implementierung des Website Carbon Calculator (<<implementierung.adoc#,Kapitel 3>>)
+** Technische Anforderungen
+** Integration in den Quellcode
+** Konfiguration der API
+** Fehlerbehandlung
+. Richtlinien zur Code-Optimierung (Minifizierung, Lazy Loading)
+. Server-Konfiguration (Outsourcing an Blauer-Engel-zertifizierte Provider)
+. Anhang (Glossar, Versionshistorie; die verwendeten Normen und Rechtsquellen sind in <<anhang-b-quellen.adoc#,Anhang B>> aufgeführt)
+
+[#_anwendungsfall_website_carbon_calculator]
+== 2.5 Anwendungsfall: Website Carbon Calculator
+
+Der Website Carbon Calculator ist ein externes oder internes Tool, das anhand des Datenvolumens einer Seite (Bilder, Skripte, Fonts) und des verwendeten Strommixes des Servers einen geschätzten CO₂-Wert berechnet. Dieser Abschnitt beschreibt, wie das Anwendungsbeispiel in die übergeordnete Dokumentation eingebettet wird.
+
+=== 2.5.1 Dokumentationsziel
+
+Dem Entwickler muss ermöglicht werden, das Tool ohne tiefgehende Recherche externer APIs in das bestehende CMS oder Framework zu integrieren.
+
+=== 2.5.2 Bezug zum Konzept
+
+* *Platzierung:* <<implementierung.adoc#,Kapitel 3>> beinhaltet die technische Anleitung für den Einbau des Tools, da es die Voraussetzung für alle weiteren Optimierungsmaßnahmen ist.
+* *Form:* Der Begriff „grün“ wird technisch definiert durch den Wert des Calculators, nicht durch subjektive Designerentscheidungen.
+* *EmpCo-Aspekt:* Die Dokumentation muss enthalten, dass der angezeigte Wert ein Schätzwert ist und nicht als absolute physikalische Größe missverstanden werden darf (Transparenzpflicht).
+
+=== 2.5.3 Abgrenzung zur Dokumentation des gesamten technischen Produkts
+
+Die Webseite stellt das gesamte technische Produkt dar. Die vorliegende Dokumentation dient der Implementierung, Wartung und Weiterentwicklung des Mess-Tools und ist eine Einheit im gesamten Prozess zur Emissionsreduzierung der Webseite.
+
+[#_qualitätskriterien_und_review_prozess]
+== 2.6 Qualitätskriterien und Review-Prozess
+
+Gemäß ISO/IEC/IEEE 26514 wird folgender Prozess für die Qualitätssicherung der Dokumentation verfolgt:
+
+* *Technischer Review:* Durch Tech-Lead der Agentur. Prüft technische Korrektheit der Code-Snippets und API-Endpunkte.
+* *Compliance-Check:* Prüfung auf Einhaltung von EmpCo (kein Greenwashing) und DSGVO (Datenschutzkonformität der Tool-Erwähnung).
+* *Lesbarkeits-Test:* Verständlichkeit für Entwickler mit mittlerem Kenntnisstand.
+* *Versionierung:* Klare Kennzeichnung jedes Dokuments (v.x.y), Datum, Autor – umgesetzt über die Versionshistorie in <<anhang-d-versionen.adoc#,Anhang D>> und über Git (Ebene 3 der Toolchain).
+
+[#_fazit_und_ausblick]
+== 2.7 Fazit und Ausblick
+
+Dieses Konzeptpapier legt das Fundament für eine normgerechte, rechtssichere und zielgruppenspezifische Software-Dokumentation. Es verbindet die technischen Anforderungen der Webentwicklung mit den strategischen Zielen der Klimaneutralität und berücksichtigt dabei relevante normative Rahmenbedingungen. Im nächsten Schritt wird das Anwendungsbeispiel zur Implementierung des Website Carbon Calculator detailliert ausgearbeitet, um die praktische Umsetzbarkeit dieses Konzepts nachzuweisen.

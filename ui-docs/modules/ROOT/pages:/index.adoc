@@ -1,0 +1,19 @@
+= Softwaredokumentation zur webbasierten CO₂-Emissionsreduktion nach ISO/IEC/IEEE 26514
+
+Unter Berücksichtigung der EmpCo-Richtlinie (Umweltaussagen) und der Datenschutz-Grundverordnung (DSGVO)
+
+*IHK-Prüfung zur Technischen Redakteurin*
+Unternehmen: Digitalagentur yes!devs, Hamburg
+Verfasserin: Chiara Kramer
+Datum: 9. Juni 2026
+Version: 1.0 · Status: Prüfungsfassung
+
+footnote:[Empowering Consumers Directive, kurz EmpCo, nimmt Bezug auf das Gesetz gegen den unlauteren Wettbewerb (UWG). Das Dritte Gesetz zur Änderung des UWG, das die Vorgaben der EmpCo umsetzt, wurde am 19. Februar 2026 im Bundesgesetzblatt verkündet. Es soll Verbrauchende besser vor irreführenden Umweltaussagen und Nachhaltigkeitssiegeln schützen.]
+
+== Vorwort
+
+Die vorliegende Softwaredokumentation beschreibt Konzept und Implementierung einer nachhaltigen Web-Architektur nach ISO/IEC/IEEE 26514.
+
+Sie wurde unter Anwendung der Methodik der ISO/IEC/IEEE 26514 erstellt und dient ausschließlich als Prüfungsleistung im Rahmen der Qualifizierung zur Technischen Redakteurin. Sie ist nicht als offizielle Freigabe für den produktiven Einsatz bestimmt und ersetzt keine zertifizierte Produktdokumentation.
+
+Da aufgrund der kurzen Dauer des Praktikums nicht die gesamte Softwaredokumentation erstellt werden konnte, konzentriert sich dieses Referenzprojekt auf zwei Teile: das Konzeptpapier (<<konzeptpapier.adoc#,Kapitel 2>>) und ein detailliertes Anwendungsbeispiel, die Implementierung des Website Carbon Calculator (<<implementierung.adoc#,Kapitel 3>>).

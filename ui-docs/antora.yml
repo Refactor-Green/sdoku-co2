@@ -1,0 +1,7 @@
+name: sdoku-co2
+title: Softwaredokumentation CO₂-Emissionsreduktion
+version: '1.0'
+start_page: index.adoc
+nav:
+  - modules/ROOT/nav.adoc
+	

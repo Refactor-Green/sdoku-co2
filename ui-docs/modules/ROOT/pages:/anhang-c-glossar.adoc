@@ -1,0 +1,30 @@
+= Anhang C: Glossar
+
+[term,glossary]
+==
+*CO₂-Baseline*:: Ausgangsmesswert der Emissionen vor Optimierungsmaßnahmen; Referenzpunkt für alle Folgevergleiche.
+
+*Caching / TTL*:: Zwischenspeicherung von Ergebnissen zur Vermeidung wiederholter Abrufe; TTL (Time to Live) = Gültigkeitsdauer des Eintrags (hier 30 Tage).
+
+*EmpCo*:: Richtlinie (EU) 2024/825 („Empowering Consumers Directive“); schützt Verbrauchende vor irreführenden Umweltaussagen und Nachhaltigkeitssiegeln.
+
+*Green Hosting*:: Betrieb eines Hosting-Providers mit Strom aus erneuerbaren Energien; im Projekt technisch definiert durch den Rückgabewert der Green-Web-Foundation-Prüfung.
+
+*Grid Intensity*:: Kohlenstoffintensität des Stromnetzes (Gramm CO₂ pro Kilowattstunde) für Rechenzentrum, Netzwerk und Endgerät.
+
+*GWFA-API*:: Green Web Foundation API; externer Dienst zur Prüfung des Green-Hosting-Status einer Domain (https://api.thegreenwebfoundation.org).
+
+*ISO/IEC/IEEE 26514:2022*:: Norm für die Gestaltung und Entwicklung von Informationen für Anwender (_Design and development of information for users_); Strukturgeber dieser Dokumentation.
+
+*PDCA-Zyklus*:: Plan-Do-Check-Act; kontinuierlicher Verbesserungszyklus nach ISO 14001.
+
+*perVisit / perVisitTrace*:: Funktionen von co2.js: Emissionsberechnung pro Seitenbesuch; die Trace-Variante legt zusätzlich alle Berechnungsvariablen offen (Substantiierung nach EmpCo/DIN EN ISO 14021).
+
+*Schätzwert*:: Näherungswert, nicht absolute physikalische Messung; jede Darstellung muss dies kenntlich machen (EmpCo-Transparenzpflicht).
+
+*SWDM v4*:: Sustainable Web Design Model, Version 4; Berechnungsmodell hinter co2.js (The Green Web Foundation).
+
+*Transfer Size*:: Von der Performance API gemeldete, tatsächlich übertragene Datenmenge einer Seite in Bytes (ohne Cache-Treffer).
+
+*Website Carbon Calculator*:: Mess-Tool dieses Projekts zur Ermittlung der CO₂-Emissionen eines Seitenaufrufs.
+==

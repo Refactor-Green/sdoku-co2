@@ -1,0 +1,24 @@
+= Anhang D: Versionshistorie
+
+[#tab-versionen]
+.Versionshistorie
+[cols="^,<,<,<"]
+|===
+|Version |Datum |Autorin |Änderung
+
+|0.1
+|2026-05-XX
+|Chiara Kramer
+|Erstentwurf Konzeptpapier
+
+|0.2
+|2026-06-XX
+|Chiara Kramer
+|Anwendungsbeispiel Carbon Calculator ergänzt
+
+|1.0
+|2026-06-09
+|Chiara Kramer
+|Prüfungsfassung
+|===
+

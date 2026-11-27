@@ -1,0 +1,359 @@
+= 3 Implementierung des Website Carbon Calculator
+
+[#_funktionsbeschreibung_und_zielsetzung]
+== 3.1 Funktionsbeschreibung und Zielsetzung
+
+Die CO₂-Messung der Webseite https://yesdevs.de erfolgt auf Basis der Open-Source-JavaScript-Bibliothek co2.js (The Green Web Foundation). Diese Bibliothek enthält die mathematische Formel des Sustainable Web Design Model v4 (SWDM v4) und wird direkt in den eigenen Code integriert.
+
+[IMPORTANT]
+*Architekturentscheidung:* Die Berechnung findet lokal auf dem eigenen Server bzw. im eigenen Frontend statt. Es wird keine externe API zur Berechnung aufgerufen. Dadurch bleiben die Datenhoheit, die Nachvollziehbarkeit und die Unabhängigkeit gewahrt.
+
+* Berechnungsort: Eigenes System
+* Code einsehbar: Ja (Open Source, Apache 2.0)
+* Abhängigkeit: Keine externe API nötig
+* Substantiierung: Formel vollständig nachvollziehbar
+* Anpassbarkeit: Parameter frei konfigurierbar
+
+Diese Architektur begünstigt folgende Ziele:
+
+* *Transparenz:* Sichtbare Darstellung der Emissionswerte für Besucher (EmpCo-Konformität).
+* *Monitoring:* Kontinuierliche Erfassung zur Überprüfung von Optimierungsmaßnahmen (ISO 14001).
+* *Steuerung:* Identifikation von Ineffizienzen (große Bilder, unnötige Skripte).
+
+[NOTE]
+*Hinweis zur Substantiierung (EmpCo/DIN EN ISO 14021):* Da die Berechnungslogik als Open-Source-Code vorliegt und die verwendete Methodik (SWDM v4) öffentlich dokumentiert ist, kann die Umweltaussage vollständig substantiiert werden. Jeder Dritte kann die Berechnung nachvollziehen – dies ist die stärkste Position gegen Greenwashing-Vorwürfe.
+
+[#_technische_architektur]
+== 3.2 Technische Architektur
+
+=== 3.2.1 Komponentenübersicht
+
+image::komponentenuebersicht.png[Architekturdiagramm: Webseite yes!devs.de mit Widget, Frontend, Byte-Messung (Performance API/Build), Green-Hosting-Prüfung (GWFA-API) und co2.js-Berechnung]
+
+Die Implementierung besteht aus drei eigenen Komponenten, die zusammenwirken (siehe <<tab-komponenten>>).
+
+[#tab-komponenten]
+.Die Komponenten Messung, Hosting und Berechnung
+[cols="<,<,<"]
+|===
+|Komponente |Aufgabe |Abhängigkeit
+
+|Byte-Messung
+|Ermittelt die übertragene Datenmenge der Seite in Bytes
+|Keine (Browser Performance API oder Build-Tool)
+
+|Green-Hosting-Prüfung
+|Prüft, ob der Hosting-Provider erneuerbare Energien nutzt
+|Green Web Foundation API (einmalig, cachbar)
+
+|co2.js-Berechnung
+|Berechnet den CO₂-Wert aus Bytes + Green-Flag
+|Keine (lokal, Open Source)
+|===
+
+=== 3.2.2 Datenfluss
+
+. Die Byte-Messung liefert die Seitengröße (z. B. 1250000 Bytes).
+. Die Green-Hosting-Prüfung liefert einen Boolean-Wert (z. B. `true`).
+. co2.js berechnet daraus den CO₂-Wert: `perVisitTrace(bytes, greenHosting)`.
+. Das Frontend-Widget stellt das Ergebnis dar.
+
+[#_integrationsanleitung_für_entwickler]
+== 3.3 Integrationsanleitung für Entwickler
+
+=== 3.3.1 Voraussetzungen
+
+* Node.js (Version >= 16)
+* Paketmanager: npm oder yarn
+* Framework: beliebig (React, Vue, Angular, Vanilla JS)
+
+=== 3.3.2 Installation von co2.js
+
+[source,bash]
+----
+npm install @tgwf/co2
+----
+
+Quelle: https://github.com/thegreenwebfoundation/co2.js
+Lizenz: Apache 2.0 (Open Source)
+
+=== 3.3.3 Grundlegende Verwendung
+
+co2.js bietet zwei Hauptfunktionen (siehe <<tab-funktionen>>).
+
+[#tab-funktionen]
+.Hauptfunktionen perByte und perVisit
+[cols="<,<,<"]
+|===
+|Funktion |Zweck |Parameter
+
+|perByte(bytes, greenHosting)
+|Emissionen pro übertragenem Byte
+|bytes: Zahl, greenHosting: Boolean
+
+|perVisit(bytes, greenHosting)
+|Emissionen pro Seitenbesuch (inkl. Caching-Faktor für wiederkehrende Besucher)
+|bytes: Zahl, greenHosting: Boolean
+|===
+
+Import und Initialisierung:
+
+[source,js]
+----
+import { co2 } from "@tgwf/co2";
+
+const swdm = new co2();
+const swdmV4 = new co2({ model: "swd" });
+const swdmV3 = new co2({ model: "swd", version: 3 });
+const oneByte = new co2({ model: "1byte" });
+----
+
+Einfache Berechnung:
+
+[source,js]
+----
+import { co2 } from "@tgwf/co2";
+
+const calculator = new co2();
+const pageBytes = 1250000; // 1,25 MB
+const isGreenHosted = true;
+
+// Emissionen pro Besuch berechnen
+const emissionsPerVisit = calculator.perVisit(pageBytes, isGreenHosted);
+console.log(`CO2 pro Besuch: ${emissionsPerVisit.toFixed(4)} g`);
+// Ausgabe: z. B. "CO2 pro Besuch: 0.0938 g"
+----
+
+=== 3.3.4 Erweiterte Verwendung: perVisitTrace
+
+Für die Substantiierung (Nachvollziehbarkeit der Berechnung) sollte die Trace-Variante verwendet werden.
+
+Rückgabe aller Berechnungsvariablen, neben dem CO₂-Wert:
+
+[source,js]
+----
+import { co2 } from "@tgwf/co2";
+
+const calculator = new co2();
+
+const result = calculator.perVisitTrace(1250000, true, {
+  gridIntensity: {
+    dataCenter: { country: "DEU" } // ISO-Alpha-3-Ländercode
+  }
+});
+
+console.log(result);
+----
+
+Rückgabeobjekt (strukturiert):
+
+[source,js]
+----
+{
+  co2: 0.0938,          // CO2-Emissionen in Gramm
+  green: true,          // Green-Hosting berücksichtigt
+  variables: {
+    description: "Carbon per visit (Sustainable Web Design Model v4)",
+    bytes: 1250000,     // übertragene Bytes
+    greenHostingFactor: 1, // 1 = 100 % erneuerbar
+    gridIntensity: {
+      dataCenter: { ... }, // Strommix des Rechenzentrums
+      network: { ... },    // Strommix des Netzwerks
+      device: { ... }      // Strommix des Endgeräts
+    }
+  }
+}
+----
+
+[NOTE]
+*Normenbezug:* Die Trace-Variante ist für die Substantiierung nach EmpCo und DIN EN ISO 14021 essenziell, da sie alle Berechnungsgrundlagen offenlegt und somit Drittprüfbarkeit ermöglicht.
+
+=== 3.3.5 Komponente 1: Byte-Messung
+
+Die Seitengröße muss ermittelt werden, bevor co2.js die Berechnung durchführt.
+
+*Option A – Browser Performance API (clientseitig):*
+
+[source,js]
+----
+function getPageBytes() {
+  const entry = performance.getEntriesByType("navigation")[0];
+  if (entry) {
+    return entry.transferSize; // übertragene Bytes (ohne Cache)
+  }
+  return 0;
+}
+
+const bytes = getPageBytes();
+----
+
+*Option B – Build-Tool (serverseitig, empfohlen für CI/CD):*
+
+Messung beim Build-Prozess, z. B. via Lighthouse CI oder webpack-bundle-analyzer. Der Wert wird als Konstante in die Anwendung injiziert:
+
+[source,js]
+----
+// Wird beim Build-Prozess gesetzt
+const PAGE_BYTES = __BUILD_PAGE_BYTES__; // z. B. 1250000
+----
+
+=== 3.3.6 Komponente 2: Green-Hosting-Prüfung
+
+Um den Parameter `greenHosting` korrekt zu setzen, muss geprüft werden, ob der Hosting-Provider erneuerbare Energien nutzt.
+
+Green Web Foundation API (einmaliger Aufruf, cachbar):
+
+[source,js]
+----
+async function checkGreenHosting(domain) {
+  // Cache prüfen (z. B. LocalStorage, TTL: 30 Tage)
+  const cached = localStorage.getItem(`green_${domain}`);
+  if (cached !== null) return cached === "true";
+
+  try {
+    const response = await fetch(
+      `https://api.thegreenwebfoundation.org/greencheck/${domain}`
+    );
+    const data = await response.json();
+    const isGreen = data.green;
+
+    // Ergebnis cachen
+    localStorage.setItem(`green_${domain}`, isGreen.toString());
+    return isGreen;
+  } catch (error) {
+    console.warn("Green-Hosting-Prüfung fehlgeschlagen, Fallback: false");
+    return false;
+  }
+}
+
+const isGreen = await checkGreenHosting("yesdevs.de");
+----
+
+[NOTE]
+Im Gegensatz zur CO₂-Berechnung (die lokal via co2.js erfolgt) ist dieser API-Aufruf ein externer Dienst. Er ist jedoch nicht zwingend erforderlich: Der `greenHosting`-Parameter kann auch manuell konfiguriert werden, wenn der Hosting-Status bekannt ist (z. B. bei Blauer-Engel-zertifiziertem Server).
+
+=== 3.3.7 Komponente 3: Vollständige Implementierung
+
+Zusammenführung aller drei Komponenten zu einem funktionsfähigen Widget (siehe <<anhang-a-widget.adoc#,Anhang A>>).
+
+[#_darstellung_im_frontend_und_ux_design]
+== 3.4 Darstellung im Frontend und UX-Design
+
+Gemäß DIN EN ISO 9241-210 (Menschzentrierte Gestaltung) muss die Visualisierung intuitiv und nicht irreführend sein.
+
+=== 3.4.1 Layout und Farben
+
+Farbschema:
+
+* Grün (#4CAF50): für Werte unter dem definierten Schwellenwert (z. B. < 0,1 g).
+* Orange (#FF9800): für erhöhte Werte; ab dem Warnschwellenwert (z. B. > 0,2 g) signalisieren sie Optimierungsbedarf.
+
+Icons: Ein Blatt-Icon kennzeichnet „Green Hosting“. Responsivität: Das Widget muss auf allen Endgeräten lesbar sein (max. Breite 300 px, Flexbox-Layout).
+
+=== 3.4.2 Warnhinweise und Hinweise (ISO/IEC/IEEE 26514)
+
+Gemäß der Norm müssen kritische Informationen und Unsicherheiten klar kommuniziert werden.
+
+* *Hinweis (Note):* „Dieser Wert ist eine Schätzung basierend auf der übertragenen Datenmenge und dem globalen Strommix. Er kann je nach Netzwerk und Endgerät variieren.“
+* *Methodik-Hinweis:* „Berechnet nach dem Sustainable Web Design Model v4.0“ – mit Link zur Methodik-Dokumentation.
+* *Warnung (Warning):* Falls der Wert einen definierten Schwellenwert (z. B. 0,2 g) überschreitet, erscheint ein Hinweis: „Optimierungsbedarf erkannt. Bitte prüfen Sie Bildgrößen und Skripte.“
+
+=== 3.4.3 EmpCo-konforme Darstellung
+
+Gemäß EmpCo-Richtlinie (RL (EU) 2024/825) dürfen Umweltaussagen nicht irreführend sein. Daher (siehe <<tab-empco>>):
+
+[#tab-empco]
+.EmpCo-Richtlinie
+[cols="<,<,<"]
+|===
+|Darstellungsaspekt |EmpCo-Anforderung |Umsetzung
+
+|Kennzeichnung als Schätzung
+|Aussagen müssen klar und verständlich sein
+|Zusatz: „Schätzwert“
+
+|Methodik-Nachweis
+|Aussagen müssen überprüfbar sein
+|Link zur SWDM-v4-Dokumentation
+
+|Keine absoluten Behauptungen
+|Keine Aussagen wie „klimaneutral“
+|Nur relative Messwerte (g CO2/Besuch)
+
+|Kein Teilaussagen-Betrug
+|Vorteile dürfen nicht für das Ganze behauptet werden
+|CO₂-Wert bezieht sich auf den einzelnen Seitenaufruf, nicht auf das Unternehmen
+|===
+
+[#_caching_strategie_und_datenaktualisierung]
+== 3.5 Caching-Strategie und Datenaktualisierung
+
+Da co2.js lokal rechnet, ist für die Berechnung selbst kein Caching nötig. Für die Green-Hosting-Prüfung ist hingegen ein Caching sinnvoll (siehe <<tab-caching>>). Vorteil gegenüber einer API-Lösung: keine API-Limits, keine Latenz durch externe Aufrufe und keine Abhängigkeit von Drittanbietern – das Widget funktioniert auch offline.
+
+[#tab-caching]
+.Caching-Strategie je Datenpunkt
+[cols="<,<,<"]
+|===
+|Datenpunkt |Aktualisierung |Caching
+
+|Byte-Messung
+|Bei jedem Seitenaufruf (Performance API)
+|Kein Caching – Live-Wert
+
+|Green-Hosting-Status
+|Ändert sich selten (Monate)
+|LocalStorage, TTL: 30 Tage
+
+|CO₂-Berechnung
+|Erfolgt live bei jedem Aufruf
+|Kein Caching nötig – lokale Berechnung
+|===
+
+[#_fehlerbehandlung_und_troubleshooting]
+== 3.6 Fehlerbehandlung und Troubleshooting
+
+[#tab-fehler]
+.Fehlerbehandlung
+[cols="<,<,<"]
+|===
+|Fehler |Ursache |Verhalten
+
+|Byte-Messung = 0
+|Performance API nicht verfügbar (z. B. Inkognito-Modus)
+|Fallback auf serverseitig ermittelten Durchschnittswert; Hinweis anzeigen
+
+|Green-Hosting-Check fehlgeschlagen
+|GWFA-API nicht erreichbar
+|Fallback: greenHosting = false (konservative Schätzung)
+
+|co2.js nicht geladen
+|NPM-Modul fehlt oder Netzwerkfehler
+|Widget wird nicht gerendert; Fehler im System-Log
+
+|Unplausibler Wert
+|Byte-Messung liefert extrem hohen/niedrigen Wert
+|Plausibilitätsprüfung: Warnung bei < 10 KB oder > 10 MB
+|===
+
+[NOTE]
+*Logging:* Alle Fehler werden im System-Log protokolliert (ohne personenbezogene Daten), um die Ursachenanalyse zu ermöglichen. Dies dient der kontinuierlichen Verbesserung (ISO 14001 PDCA-Zyklus).
+
+[#_ci_cd_integration]
+== 3.7 CI/CD-Integration
+
+Die Messung ist in die Pipeline integriert, um „Shift-Left“ für Nachhaltigkeit zu gewährleisten.
+
+. *Pre-Commit-Hook:* Prüfung von großen Dateien (Bilder > 500 KB)
+. *Build-Step:* Automatisierte Byte-Messung via Lighthouse CI
+. *Quality Gate:* Wenn der berechnete CO₂-Wert (via co2.js) um mehr als 10 % gegenüber dem letzten Release steigt, wird der Build als „Warnung“ markiert (nicht blockierend, aber im Dashboard sichtbar)
+
+[#_dsgvo_aspekte]
+== 3.8 DSGVO-Aspekte
+
+Da co2.js lokal rechnet und keine personenbezogenen Daten an externe Server sendet, ist die DSGVO-Belastung deutlich geringer als bei einer API-Lösung:
+
+* *co2.js-Berechnung:* Kein Datenabfluss – lokal
+* *Byte-Messung (Performance API):* Kein Datenabfluss – lokal
+* *Green-Hosting-Check (GWFA-API):* Ein externer API-Aufruf; Domain-Name wird übermittelt. Prüfung der Rechtsgrundlage erforderlich (Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse). Caching reduziert Aufrufhäufigkeit.
+
+Bei einer reinen API-Lösung würden bei jedem Seitenaufruf Daten an einen externen Server übermittelt. Mit co2.js erfolgt dies nur einmalig für den Green-Hosting-Check – und dieser Wert wird danach 30 Tage lang gecacht.
