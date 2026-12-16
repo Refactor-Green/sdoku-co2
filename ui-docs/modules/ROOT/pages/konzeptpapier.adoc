@@ -110,6 +110,17 @@ Die Dokumentation verfolgt einen „First-Measurement“-Ansatz. Bevor Optimieru
 . Server-Konfiguration (Outsourcing an Blauer-Engel-zertifizierte Provider)
 . Anhang (Glossar, Versionshistorie; die verwendeten Normen und Rechtsquellen sind in <<anhang-b-quellen.adoc#,Anhang B>> aufgeführt)
 
+=== 2.4.4 Umsetzungslog
+
+==== 01.12.2026 – Domain und E-Mail-Infrastruktur
+
+* Domain *refactorgreen.com* über Infomaniak registriert (Option Domain Plus,
+  WHOIS-Privacy aktiv).
+* Anbindung an Mail abgeschlossen: TXT-Verifizierung, MX (2×), SPF, DKIM (3× CNAME) und DMARC eingetragen und validiert.
+* E-Mail-Adresse info@refactorgreen.com angelegt.
+* Relevanz für Docs-as-Code: Die Dokumentation wird fortan unter
+  docs.refactorgreen.com veröffentlicht (Git + CI/CD als Nachweis).
+
 [#_anwendungsfall_website_carbon_calculator]
 == 2.5 Anwendungsfall: Website Carbon Calculator
 
