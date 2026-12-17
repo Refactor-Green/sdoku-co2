@@ -37,8 +37,15 @@ Informationsentwickler:innen und Technische Redakteur:innen.
 ---
 
 ## Repository-Struktur
-sdoku-co2/ ├── antora-playbook.yml # Antora-Konfiguration ├── modules/ # Antora-Modul(e) │ └── ROOT/pages/ # AsciiDoc-Quelltext der Doku ├── .github/workflows/ # GitHub Action: Build + Deploy zu Pages └── README.md
 
+```
+sdoku-co2/
+├── antora-playbook.yml     # Antora-Konfiguration
+├── modules/                # Antora-Modul(e)
+│   └── ROOT/pages/         # AsciiDoc-Quelltext der Doku
+├── .github/workflows/      # GitHub Action: Build + Deploy zu Pages
+└── README.md
+```
 
 ---
 
@@ -47,15 +54,21 @@ sdoku-co2/ ├── antora-playbook.yml # Antora-Konfiguration ├── module
 ```bash
 npx antora generate antora-playbook.yml
 # Ausgabe in build/ – index.html im Browser öffnen
+```
 
-Veröffentlichung
+## Veröffentlichung
 
-Automatischer Build und Deployment via GitHub Actions → GitHub Pages → docs.refactorgreen.com
+Automatischer Build und Deployment via GitHub Actions → GitHub Pages → [docs.refactorgreen.com](https://docs.refactorgreen.com)
 
-Über diese Arbeit
+---
+
+## Über diese Arbeit
 
 Die Grundlage der Prüfung zur Technischen Redaktion/Kommunikation (TecDoc, IHK) ist die Erstellung eines Informationsprodukts. Diese Softwaredokumentation entstand als mein Referenzprojekt dazu, im Praktikumsumfeld einer Digitalagentur in Hamburg. Sie ist mit Antora gebaut (Docs-as-Code: AsciiDoc + Git + CI/CD).
 
-Kontakt: info@refactorgreen.com
+---
 
-Diese README ist Teil des Projekts sdoku-co2. Lizenz: CC BY 4.0 – © 2026 C. Kramer
+**Kontakt:** info@refactorgreen.com
+
+Diese README ist Teil des Projekts **sdoku-co2**.
+**Lizenz:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) – © 2026 C. Kramer
