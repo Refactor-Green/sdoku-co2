@@ -1,12 +1,12 @@
-= Softwaredokumentation zur webbasierten CO₂-Emissionsreduktion nach ISO/IEC/IEEE 26514
+= Softwaredokumentation eines CO₂-optimierenden Website-Refactorings
 
-Unter Berücksichtigung der EmpCo-Richtlinie (Umweltaussagen) und der Datenschutz-Grundverordnung (DSGVO)
+Nach ISO/IEC/IEEE 26514 – unter Berücksichtigung der EmpCo-Richtlinie (Umweltaussagen) und der Datenschutz-Grundverordnung (DSGVO)
 
-*IHK-Prüfung zur Technischen Redakteurin*
-Unternehmen: Digitalagentur, Hamburg
-Verfasserin: CK
-Datum: 9. Juni 2026
-Version: 1.0 · Status: Prüfungsfassung
+* *Prüfung:* IHK zur Technischen Redakteurin
+* *Unternehmen:* Digitalagentur, Hamburg
+* *Verfasserin:* C. Kramer
+* *Datum:* 9. Juni 2026
+* *Version:* 1.0 · *Status:* Prüfungsfassung
 
 footnote:[Empowering Consumers Directive, kurz EmpCo, nimmt Bezug auf das Gesetz gegen den unlauteren Wettbewerb (UWG). Das Dritte Gesetz zur Änderung des UWG, das die Vorgaben der EmpCo umsetzt, wurde am 19. Februar 2026 im Bundesgesetzblatt verkündet. Es soll Verbrauchende besser vor irreführenden Umweltaussagen und Nachhaltigkeitssiegeln schützen.]
 

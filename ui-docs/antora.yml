@@ -1,5 +1,5 @@
 name: sdoku-co2
-title: Softwaredokumentation CO₂-Emissionsreduktion
+title: Softwaredokumentation eines CO₂-optimierenden Website-Refactorings
 version: '1.0'
 start_page: index.adoc
 nav:
