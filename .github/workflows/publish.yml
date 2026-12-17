@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npx antora playbook.yml
+      - run: npx antora antora-playbook.yml
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
